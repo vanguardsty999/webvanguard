@@ -3,9 +3,13 @@
   const release = document.getElementById("release-link");
   const primary = document.getElementById("download-link");
   const source = document.getElementById("source-link");
+  const discord = document.getElementById("discord-link");
   const notice = document.getElementById("release-notice");
 
-  if (config.releaseUrl) {
+  if (config.discordUrl && discord) {
+    discord.href = config.discordUrl;
+  }
+  if (config.releaseUrl && release) {
     release.href = config.releaseUrl;
     release.textContent = "Abrir download";
     release.classList.remove("is-disabled");
