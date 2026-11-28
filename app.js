@@ -21,4 +21,31 @@
     source.href = config.repositoryUrl;
     source.textContent = "Ver código no GitHub";
   }
+
+  const price = document.getElementById("token-price");
+  const priceNote = document.getElementById("token-price-note");
+  const tokenAddress = "0x3EDD235C3E840C1F29286B2e39370a255C7B6fdb";
+
+  if (price && priceNote) {
+    fetch(`https://api.ethplorer.io/getTokenInfo/${tokenAddress}?apiKey=freekey`)
+      .then((response) => response.ok ? response.json() : Promise.reject())
+      .then((token) => {
+        const rate = token && token.price && Number(token.price.rate);
+        if (!Number.isFinite(rate) || rate <= 0) {
+          price.textContent = "Indisponível";
+          priceNote.textContent = "Sem cotação pública indexada no momento";
+          return;
+        }
+        price.textContent = new Intl.NumberFormat("pt-BR", {
+          style: "currency",
+          currency: "USD",
+          maximumSignificantDigits: 6
+        }).format(rate);
+        priceNote.textContent = "Cotação de mercado em USD";
+      })
+      .catch(() => {
+        price.textContent = "Indisponível";
+        priceNote.textContent = "Não foi possível consultar a cotação agora";
+      });
+  }
 }());
