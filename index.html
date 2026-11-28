@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Scarlet Vanguard — runtime experimental de compatibilidade Xbox Series para Windows x64.">
+  <meta name="theme-color" content="#0d1016">
+  <title>Scarlet Vanguard · Compatibility Runtime</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#inicio" aria-label="Scarlet Vanguard, início"><span>SV</span> Scarlet Vanguard</a>
+    <nav aria-label="Navegação principal">
+      <a href="#status">Status</a>
+      <a href="#desempenho">Desempenho</a>
+      <a href="#acompanhar">Acompanhar</a>
+      <a href="#download">Download</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <img src="assets/scarlet-vanguard-banner.png" alt="Scarlet Vanguard: Experimental Xbox Series compatibility runtime" class="hero-art">
+      <div class="hero-copy">
+        <p class="kicker">Código aberto · pesquisa experimental</p>
+        <h1 id="hero-title">Compatibilidade Xbox Series, estudada em aberto.</h1>
+        <p class="lede">Um superprojeto Windows x64 que reúne runtime, HLE, tradução de shaders, diagnóstico e ferramentas de reprodução em uma única base de código.</p>
+        <div class="actions">
+          <a class="button button-primary" id="download-link" href="#download">Baixar build experimental</a>
+          <a class="button button-quiet" id="source-link" href="#acompanhar">Ver código e progresso</a>
+        </div>
+        <p class="fine-print">Use somente com software que você possui e está autorizado a acessar. O projeto não inclui jogos, chaves ou mecanismos de DRM.</p>
+      </div>
+    </section>
+
+    <section class="section status-section" id="status" aria-labelledby="status-title">
+      <div class="section-heading">
+        <p class="kicker">Estado do desenvolvimento</p>
+        <h2 id="status-title">O que funciona, o que ainda está em pesquisa</h2>
+      </div>
+      <div class="status-grid">
+        <article class="status-item"><span class="state ready">Validado</span><h3>Toolchain Windows x64</h3><p>Rust, MSVC e o launcher são compilados e verificados localmente.</p></article>
+        <article class="status-item"><span class="state progress">Em andamento</span><h3>HLE e superfície XDK</h3><p>Processo, input, storage e interfaces gráficas avançam por implementação incremental.</p></article>
+        <article class="status-item"><span class="state experimental">Experimental</span><h3>D3D12, DXIL e streaming</h3><p>Tradução e aquecimento existem; caminhos de GPU e residência de textura ainda são incompletos.</p></article>
+        <article class="status-item"><span class="state hold">Protegido</span><h3>RT e water lighting</h3><p>Desativados no perfil seguro até existirem execuções locais estáveis e reproduzíveis.</p></article>
+      </div>
+    </section>
+
+    <section class="section performance" id="desempenho" aria-labelledby="performance-title">
+      <div class="section-heading split-heading">
+        <div><p class="kicker">Observação local · 27 nov 2026</p><h2 id="performance-title">Acompanhamento de desempenho atual</h2></div>
+        <p class="context">São sessões distintas, não um benchmark comparativo. O objetivo atual é reduzir travamentos de streaming e completar caminhos D3D12.</p>
+      </div>
+      <figure>
+        <img src="assets/current-performance.svg" alt="Gráfico de FPS local: Victory 3,2 FPS em cena inicial, XCL 8,5 FPS na entrada do mapa e 30 FPS em menus.">
+        <figcaption>Fonte: capturas e logs locais. Resultados de menu não representam estabilidade durante gameplay.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section roadmap" id="acompanhar" aria-labelledby="roadmap-title">
+      <div class="section-heading"><p class="kicker">Próximos marcos</p><h2 id="roadmap-title">Acompanhe o trabalho que muda o runtime</h2></div>
+      <ol class="milestones">
+        <li><span class="milestone-mark complete">✓</span><div><h3>Superprojeto consolidado</h3><p>Uma raiz Git, assets de produto, scripts e políticas compartilhadas.</p></div></li>
+        <li><span class="milestone-mark complete">✓</span><div><h3>Aquecimento de shaders e pipelines</h3><p>Pré-compilação com progresso e aquecimento das pipelines já observadas.</p></div></li>
+        <li><span class="milestone-mark active">•</span><div><h3>Estabilidade de streaming</h3><p>Reduzir pressão de VRAM, reuploads e quedas durante carregamento de mundo.</p></div></li>
+        <li><span class="milestone-mark">4</span><div><h3>Validação por captura</h3><p>PIX/ETW repetível, com frame-time e metodologia publicados junto de cada resultado.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div>
+        <p class="kicker">Builds e fonte</p>
+        <h2 id="download-title">Use uma release rastreável.</h2>
+        <p id="release-notice">A URL de Releases ainda não foi configurada neste site. Publique uma release no GitHub e defina <code>releaseUrl</code> em <code>site.config.js</code>.</p>
+      </div>
+      <a class="button button-primary is-disabled" id="release-link" href="#release-notice" aria-disabled="true">Download indisponível</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Scarlet Vanguard é código aberto e experimental. Licenças e avisos upstream são preservados no repositório.</p>
+    <p><a href="https://github.com/xcl-dev/xcl">XCL</a> · <a href="https://github.com/Marvisak/VIctory">VIctory</a> · <a href="https://github.com/trustno1-coder/VIctory-NVIDIA">VIctory-NVIDIA</a> · <a href="https://github.com/fxceless/victory-fork">victory-fork</a></p>
+  </footer>
+  <script src="site.config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
