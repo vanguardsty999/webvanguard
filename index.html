@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#0d1016">
   <title>Scarlet Vanguard · Compatibility Runtime</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="neon.css">
 </head>
 <body>
   <header class="site-header">
@@ -24,7 +25,7 @@
       <img src="assets/scarlet-vanguard-banner.png" alt="Scarlet Vanguard: Experimental Xbox Series compatibility runtime" class="hero-art">
       <div class="hero-copy">
         <p class="kicker">Código aberto · pesquisa experimental</p>
-        <h1 id="hero-title">Compatibilidade Xbox Series, estudada em aberto.</h1>
+        <h1 id="hero-title">Uma nova fronteira para jogar no PC.</h1>
         <p class="lede">Um superprojeto Windows x64 que reúne runtime, HLE, tradução de shaders, diagnóstico e ferramentas de reprodução em uma única base de código.</p>
         <div class="actions">
           <a class="button button-primary" id="download-link" href="#download">Baixar build experimental</a>
@@ -52,10 +53,17 @@
         <div><p class="kicker">Observação local · 27 nov 2026</p><h2 id="performance-title">Acompanhamento de desempenho atual</h2></div>
         <p class="context">São sessões distintas, não um benchmark comparativo. O objetivo atual é reduzir travamentos de streaming e completar caminhos D3D12.</p>
       </div>
-      <figure>
-        <img src="assets/current-performance.svg" alt="Gráfico de FPS local: Victory 3,2 FPS em cena inicial, XCL 8,5 FPS na entrada do mapa e 30 FPS em menus.">
-        <figcaption>Fonte: capturas e logs locais. Resultados de menu não representam estabilidade durante gameplay.</figcaption>
-      </figure>
+      <div class="performance-dashboard">
+        <figure class="fps-chart" aria-label="FPS observados, escala de zero a 60 FPS">
+          <h3>Sessões observadas</h3>
+          <div class="chart-row"><div class="chart-label"><span>Victory · cena inicial</span><strong>3,2 FPS</strong></div><div class="track"><div class="bar pink" style="width:5.3333%"></div></div><small>308,2 ms/frame no overlay · 2.510 draws/frame</small></div>
+          <div class="chart-row"><div class="chart-label"><span>XCL · entrada no mapa</span><strong>8,5 FPS</strong></div><div class="track"><div class="bar cyan" style="width:14.1667%"></div></div><small>Queda de desempenho antes da interrupção</small></div>
+          <div class="chart-row"><div class="chart-label"><span>XCL · menus</span><strong>30 FPS</strong></div><div class="track"><div class="bar green" style="width:50%"></div></div><small>Janela de estabilidade observada em menus</small></div>
+          <div class="chart-axis" aria-hidden="true"><span>0</span><span>30</span><span>60 FPS</span></div>
+          <figcaption>RTX 3070 · 8 GB VRAM. Observações de 27/11/2026 em cenas distintas; não indicam evolução entre versões.</figcaption>
+        </figure>
+        <aside class="target-panel"><span class="target-label">Objetivo de desenvolvimento</span><p class="target-number">60<span>FPS+</span></p><h3>Fluidez é o próximo horizonte.</h3><p>Meta ainda não atingida nas medições apresentadas. O foco está na estabilidade do streaming, uso de VRAM e compatibilidade D3D12.</p><a href="#acompanhar">Consultar os próximos marcos</a></aside>
+      </div>
     </section>
 
     <section class="section roadmap" id="acompanhar" aria-labelledby="roadmap-title">
@@ -72,7 +80,7 @@
       <div>
         <p class="kicker">Builds e fonte</p>
         <h2 id="download-title">Use uma release rastreável.</h2>
-        <p id="release-notice">A URL de Releases ainda não foi configurada neste site. Publique uma release no GitHub e defina <code>releaseUrl</code> em <code>site.config.js</code>.</p>
+        <p id="release-notice">O download será disponibilizado aqui quando houver uma release oficial vinculada. Acompanhe o desenvolvimento e os próximos marcos acima.</p>
       </div>
       <a class="button button-primary is-disabled" id="release-link" href="#release-notice" aria-disabled="true">Download indisponível</a>
     </section>
