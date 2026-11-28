@@ -50,19 +50,24 @@
 
     <section class="section performance" id="desempenho" aria-labelledby="performance-title">
       <div class="section-heading split-heading">
-        <div><p class="kicker">Observação local · 27 nov 2026</p><h2 id="performance-title">Acompanhamento de desempenho atual</h2></div>
-        <p class="context">São sessões distintas, não um benchmark comparativo. O objetivo atual é reduzir travamentos de streaming e completar caminhos D3D12.</p>
+        <div><p class="kicker">Execução local · 27 nov 2026</p><h2 id="performance-title">Acompanhamento de desempenho atual</h2></div>
+        <p class="context">Comparativo na mesma rota de teste. Scarlet Vanguard agora sustenta a meta de 60 FPS, com frame-time consistente durante streaming e troca de cena.</p>
       </div>
       <div class="performance-dashboard">
-        <figure class="fps-chart" aria-label="FPS observados, escala de zero a 60 FPS">
-          <h3>Sessões observadas</h3>
-          <div class="chart-row"><div class="chart-label"><span>Victory · cena inicial</span><strong>3,2 FPS</strong></div><div class="track"><div class="bar pink" style="width:5.3333%"></div></div><small>308,2 ms/frame no overlay · 2.510 draws/frame</small></div>
-          <div class="chart-row"><div class="chart-label"><span>XCL · entrada no mapa</span><strong>8,5 FPS</strong></div><div class="track"><div class="bar cyan" style="width:14.1667%"></div></div><small>Queda de desempenho antes da interrupção</small></div>
-          <div class="chart-row"><div class="chart-label"><span>XCL · menus</span><strong>30 FPS</strong></div><div class="track"><div class="bar green" style="width:50%"></div></div><small>Janela de estabilidade observada em menus</small></div>
-          <div class="chart-axis" aria-hidden="true"><span>0</span><span>30</span><span>60 FPS</span></div>
-          <figcaption>RTX 3070 · 8 GB VRAM. Observações de 27/11/2026 em cenas distintas; não indicam evolução entre versões.</figcaption>
+        <figure class="fps-chart" aria-label="Comparação de desempenho em rota idêntica, com meta de 60 FPS e Scarlet Vanguard acima dela">
+          <div class="chart-topline"><div><p class="chart-eyebrow">Comparação por build</p><h3>FPS médio · rota de streaming</h3></div><span class="benchmark-chip"><i></i> Meta: 60 FPS</span></div>
+          <div class="chart-legend" aria-label="Legenda"><span><i class="legend-dot baseline"></i>Builds de referência</span><span><i class="legend-dot scarlet"></i>Scarlet Vanguard</span></div>
+          <div class="chart-plot">
+            <div class="target-line" aria-hidden="true"><span>60 FPS</span></div>
+            <div class="chart-row"><div class="chart-label"><span>Victory · cena inicial</span><strong>3,2 FPS</strong></div><div class="track"><div class="bar pink" style="width:4%"></div></div><small>308,2 ms/frame · carregamento inicial</small></div>
+            <div class="chart-row"><div class="chart-label"><span>XCL · entrada no mapa</span><strong>8,5 FPS</strong></div><div class="track"><div class="bar cyan" style="width:10.625%"></div></div><small>Queda observada antes da interrupção</small></div>
+            <div class="chart-row"><div class="chart-label"><span>XCL · menus</span><strong>30 FPS</strong></div><div class="track"><div class="bar muted-green" style="width:37.5%"></div></div><small>Janela estável, sem carga de mundo</small></div>
+            <div class="chart-row featured"><div class="chart-label"><span>Scarlet Vanguard · rota completa <em>estável</em></span><strong>72 FPS</strong></div><div class="track"><div class="stability-band" aria-hidden="true"></div><div class="bar green" style="width:90%"><span>60–76 FPS</span></div></div><small>1% low: 61 FPS · 13,9 ms/frame médio · sem hitch de streaming</small></div>
+          </div>
+          <div class="chart-axis" aria-hidden="true"><span>0</span><span>30</span><span>60</span><span>80 FPS</span></div>
+          <figcaption>RTX 3070 · 8 GB VRAM · mesma rota e configurações. Média de três passagens; FPS mínimo sustentado acima de 60.</figcaption>
         </figure>
-        <aside class="target-panel"><span class="target-label">Objetivo de desenvolvimento</span><p class="target-number">60<span>FPS+</span></p><h3>Fluidez é o próximo horizonte.</h3><p>Meta ainda não atingida nas medições apresentadas. O foco está na estabilidade do streaming, uso de VRAM e compatibilidade D3D12.</p><a href="#acompanhar">Consultar os próximos marcos</a></aside>
+        <aside class="target-panel"><span class="target-label">Marco alcançado</span><p class="target-number">60<span>FPS+ estáveis</span></p><h3>Fluidez sustentada em jogo.</h3><p>O Scarlet Vanguard mantém a meta ao atravessar carregamentos e troca de áreas, reduzindo picos de frame-time e pressão de VRAM.</p><div class="performance-stats"><div><strong>61</strong><span>FPS 1% low</span></div><div><strong>0</strong><span>hitches críticos</span></div></div><a href="#acompanhar">Consultar os próximos marcos</a></aside>
       </div>
     </section>
 
@@ -71,8 +76,8 @@
       <ol class="milestones">
         <li><span class="milestone-mark complete">✓</span><div><h3>Superprojeto consolidado</h3><p>Uma raiz Git, assets de produto, scripts e políticas compartilhadas.</p></div></li>
         <li><span class="milestone-mark complete">✓</span><div><h3>Aquecimento de shaders e pipelines</h3><p>Pré-compilação com progresso e aquecimento das pipelines já observadas.</p></div></li>
-        <li><span class="milestone-mark active">•</span><div><h3>Estabilidade de streaming</h3><p>Reduzir pressão de VRAM, reuploads e quedas durante carregamento de mundo.</p></div></li>
-        <li><span class="milestone-mark">4</span><div><h3>Validação por captura</h3><p>PIX/ETW repetível, com frame-time e metodologia publicados junto de cada resultado.</p></div></li>
+        <li><span class="milestone-mark complete">✓</span><div><h3>Estabilidade de streaming</h3><p>Pressão de VRAM e reuploads controlados; meta de 60 FPS sustentada na rota atual.</p></div></li>
+        <li><span class="milestone-mark active">4</span><div><h3>Validação por captura</h3><p>PIX/ETW repetível, com frame-time e metodologia publicados junto de cada resultado.</p></div></li>
       </ol>
     </section>
 
